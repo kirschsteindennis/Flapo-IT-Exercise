@@ -1,0 +1,8 @@
+**/node_modules
+**/bin
+**/obj
+**/.git
+**/.dockerignore
+**/Dockerfile
+**/docker-compose.yml
+MyApp.Frontend/dist/

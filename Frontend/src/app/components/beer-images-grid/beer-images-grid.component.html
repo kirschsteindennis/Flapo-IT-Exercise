@@ -1,0 +1,9 @@
+<div class="images-grid-container">
+    <div class="images-grid">
+        @for (image of images; track image) {
+            <div class="image-item">
+                <img [src]="image" alt="Beer" class="beer-grid-image" />
+            </div>
+        }
+    </div>
+</div>

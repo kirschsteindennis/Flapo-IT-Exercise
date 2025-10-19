@@ -1,0 +1,44 @@
+<div class="app-container">
+  <div class="button-bar">
+    <button
+      class="app-button"
+      [class.active]="isSortActive"
+      (click)="toggleSort()">{{ getSortButtonText() }}</button>
+
+    <button
+      class="app-button"
+      [class.active]="!isListView"
+      (click)="toggleView()">{{ getViewButtonText() }}</button>
+
+    <button
+      class="app-button"
+      [class.active]="isFilterActive"
+      (click)="toggleFilter()">{{ getFilterButtonText() }}</button>
+  </div>
+
+  <div class="main-content">
+    <div class="scroll-container" [class.list-view]="isListView" [class.grid-view]="!isListView">
+      @if (isLoading) {
+        <div class="loading">Loading...</div>
+      }
+
+      @if (!isLoading && isListView) {
+        <div class="list-view-container">
+          @for (beer of beers; track beer) {
+            <it6-beer-list-item [beer]="beer"></it6-beer-list-item>
+          }
+
+          @if (beers.length ===0) {
+            <div class="no-data">No beers found</div>
+          }
+        </div>
+      }
+
+      @if (!isLoading && !isListView) {
+        <div class="grid-view-container">
+          <it6-beer-images-grid [images]="images"></it6-beer-images-grid>
+        </div>
+      }
+    </div>
+  </div>
+</div>

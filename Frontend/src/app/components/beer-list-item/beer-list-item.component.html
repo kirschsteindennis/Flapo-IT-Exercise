@@ -1,0 +1,10 @@
+<div class="beer-item">
+    <div class="beer-image-container">
+        <img [src]="beer.image" [alt]="beer.name" class="beer-image" />
+    </div>
+    <div class="beer-info">
+        <p class="beer-name">{{ beer.name }}</p>
+        <p class="beer-price">{{ beer.price | currency: 'EUR' }}</p>
+        <p class="beer-description">{{ beer.shortDescription }}</p>
+    </div>
+</div>
